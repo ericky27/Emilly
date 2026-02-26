@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Emilly Cristina 💙</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(to bottom, #0a0f2c, #000000);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  display: none;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.active {
+  display: block;
+  animation: fade 1.5s ease;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+button {
+  margin-top: 30px;
+  padding: 15px 30px;
+  background: #1f51ff;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #1f51ff;
+}
+
+button:hover {
+  background: #4c7cff;
+}
+
+img {
+  max-width: 90%;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 0 30px rgba(255,255,255,0.3);
+}
+
+.heart {
+  position: fixed;
+  color: #ff4d6d;
+  animation: subir 6s linear infinite;
+}
+
+@keyframes subir {
+  0% {transform: translateY(100vh);}
+  100% {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Música BK - Planos -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/3t4sE0p5h6A?autoplay=1&loop=1&playlist=3t4sE0p5h6A"
+frameborder="0" allow="autoplay">
+</iframe>
+
+<section id="inicio" class="active">
+  <h1 id="textoInicio"></h1>
+  <button onclick="next('parte1')">Começar nossa história 💙</button>
+</section>
+
+<section id="parte1">
+  <h2 id="texto1"></h2>
+  <img src="foto1.jpg">
+  <button onclick="next('parte2')">Continuar</button>
+</section>
+
+<section id="parte2">
+  <h2 id="texto2"></h2>
+  <img src="foto2.jpg">
+  <button onclick="next('parte3')">Último capítulo</button>
+</section>
+
+<section id="parte3">
+  <h2 id="texto3"></h2>
+  <img src="foto3.jpg">
+</section>
+
+<script>
+function next(id) {
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function digitar(elemento, texto, velocidade=35) {
+  let i = 0;
+  elemento.innerHTML = "";
+  function escrever() {
+    if (i < texto.length) {
+      elemento.innerHTML += texto.charAt(i);
+      i++;
+      setTimeout(escrever, velocidade);
+    }
+  }
+  escrever();
+}
+
+digitar(document.getElementById("textoInicio"),
+"Início… clica aqui, amor 💙");
+
+digitar(document.getElementById("texto1"),
+"Emilly Cristina… 💙\n\nQuando eu te vi pela primeira vez, eu senti que você era a mulher da minha vida.\nAquele sorriso lindo mudou tudo.\n\nNos conhecemos pelo Instagram.\nDepois a academia virou nosso destino.\nE no dia do sorvete… eu te beijei.\nE fomos pra casa já apaixonados.\n\nEu amo mais.");
+
+digitar(document.getElementById("texto2"),
+"Dia 03… 💙\n\nEu não tinha aliança naquele momento.\nMas eu tinha certeza.\nLevei Ferrero Rocher.\nUma caixinha especial.\nUm batom.\nUm chaveiro com nossa foto.\nE a música que a gente ama.\n\nAli eu escolhi você oficialmente.");
+
+digitar(document.getElementById("texto3"),
+"Hoje eu sei… 💙\n\nO que eu mais amo em você é o seu sorriso.\nE o seu jeito carinhoso.\n\nEm todos os meus planos…\nÉ você.\n\nEu amo você.\nMas eu amo mais.");
+
+function criarHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(criarHeart, 800);
+</script>
+
+</body>
+</html>
